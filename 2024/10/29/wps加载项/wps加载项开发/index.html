@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>wps加载项开发 | East'blog</title><meta name="author" content="侯玉东"><meta name="copyright" content="侯玉东"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="wps加载项开发">
+<meta property="og:type" content="article">
+<meta property="og:title" content="wps加载项开发">
+<meta property="og:url" content="https://houyudong1989.gitee.io/blog/2024/10/29/wps%E5%8A%A0%E8%BD%BD%E9%A1%B9/wps%E5%8A%A0%E8%BD%BD%E9%A1%B9%E5%BC%80%E5%8F%91/index.html">
+<meta property="og:site_name" content="East&#39;blog">
+<meta property="og:description" content="wps加载项开发">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://houyudong1989.gitee.io/blog/img/library1.jpeg">
+<meta property="article:published_time" content="2024-10-29T00:30:41.520Z">
+<meta property="article:modified_time" content="2024-11-06T10:33:39.763Z">
+<meta property="article:author" content="侯玉东">
+<meta property="article:tag" content="wps加载项开发">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://houyudong1989.gitee.io/blog/img/library1.jpeg"><link rel="shortcut icon" href="/blog/img/head.jpg"><link rel="canonical" href="https://houyudong1989.gitee.io/blog/2024/10/29/wps%E5%8A%A0%E8%BD%BD%E9%A1%B9/wps%E5%8A%A0%E8%BD%BD%E9%A1%B9%E5%BC%80%E5%8F%91/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/blog/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/blog/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'wps加载项开发',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2024-11-06 18:33:39'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 6.3.0"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">加载中...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+  window.addEventListener('load',() => { preloader.endLoading() })
+
+  if (true) {
+    document.addEventListener('pjax:send', () => { preloader.initLoading() })
+    document.addEventListener('pjax:complete', () => { preloader.endLoading() })
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/blog/img/head.jpg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/blog/archives/"><div class="headline">文章</div><div class="length-num">81</div></a><a href="/blog/tags/"><div class="headline">标签</div><div class="length-num">32</div></a><a href="/blog/categories/"><div class="headline">分类</div><div class="length-num">24</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/blog/link/"><i class="fa-fw fas fa-link"></i><span> 友联</span></a></div><div class="menus_item"><a class="site-page" href="/blog/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url('/blog/img/library2.jpeg')"><nav id="nav"><span id="blog-info"><a href="/blog/" title="East'blog"><img class="site-icon" src="/blog/img/head.jpg"/><span class="site-name">East'blog</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/blog/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/blog/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/blog/link/"><i class="fa-fw fas fa-link"></i><span> 友联</span></a></div><div class="menus_item"><a class="site-page" href="/blog/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">wps加载项开发</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-10-29T00:30:41.520Z" title="发表于 2024-10-29 08:30:41">2024-10-29</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2024-11-06T10:33:39.763Z" title="更新于 2024-11-06 18:33:39">2024-11-06</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/blog/categories/wps%E5%8A%A0%E8%BD%BD%E9%A1%B9/">wps加载项</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="wps加载项开发"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h1 id="加载项概述"><a href="#加载项概述" class="headerlink" title="加载项概述"></a>加载项概述</h1><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">WPS 加载项是一套基于 Web 技术用来扩展 WPS 应用程序的解决方案。每个 WPS 加载项都对应打开了一个网页，并通过调用网页中 JavaScript 方法来完成其功能逻辑。 WPS 加载项打开的网页可以直接与 WPS 应用程序进行交互，同时一个 WPS 加载项中的多个网页形成了一个整体， 相互之间可以进行数据共享。 开发者不必关注浏览器兼容的问题，因为 WPS 加载项的底层是以 Chromium 开源浏览器项目为基础进行的优化扩展。 WPS 加载项具备快速开发、轻量化、跨平台的特性，目前已针对Windows/Linux操作系统进行适配。 </span><br></pre></td></tr></table></figure>
+
+<h2 id="wps加载项特点"><a href="#wps加载项特点" class="headerlink" title="wps加载项特点"></a>wps加载项特点</h2><ul>
+<li>完整的功能</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">可通过多种不同的方法对文档、电子表格和演示文稿进行创作、格式设置和操控；通过鼠标、键盘执行的操作几乎都能通过WPS 加载项 完成；可以轻松地执行重复任务，实现自动化。</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>交互方式</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">wps有三种交互方式：</span><br><span class="line">    * 自定义功能区：采用公开的CustomUI标准，快速组织所有功能；</span><br><span class="line">    * 任务窗格：展示网页，内容更丰富；</span><br><span class="line">    * Web 对话框：结合事件监听，实现自由交互。</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>标准化集成</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">不影响 JavaScript 语言特性，网页运行效果和在浏览器中完全一致；WPS 加载项开发文档完整，接口设计符合 JavaScript 语法规范，避免不必要的学习成本，缩短开发周期。</span><br></pre></td></tr></table></figure>
+
+<h1 id="环境安装部署"><a href="#环境安装部署" class="headerlink" title="环境安装部署"></a>环境安装部署</h1><p><strong>注意事项</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wps加载项支持windows系统和linux系统，暂不支持mac系统。</span><br></pre></td></tr></table></figure>
+
+<h2 id="1、安装nodejs"><a href="#1、安装nodejs" class="headerlink" title="1、安装nodejs"></a>1、安装nodejs</h2><blockquote>
+<p>1、打开nodejs官网，下载最新版本安装包。</p>
+</blockquote>
+<p><a target="_blank" rel="noopener" href="https://nodejs.org/en/">官网地址</a></p>
+<p><img src="1730335484596.png" alt="1730335484596"></p>
+<p><img src="1730335548804.png" alt="1730335548804"></p>
+<blockquote>
+<p>2、打开下载的文件，双击执行。</p>
+</blockquote>
+<p><img src="1730335611640.png" alt="1730335611640"></p>
+<p><img src="1730335623726.png" alt="1730335623726"></p>
+<p><img src="1730335640277.png" alt="1730335640277"></p>
+<p><img src="1730335662303.png" alt="1730335662303"></p>
+<p><img src="1730335680460.png" alt="1730335680460"></p>
+<p><img src="1730335692448.png" alt="1730335692448"></p>
+<p><img src="1730335727055.png" alt="1730335727055"></p>
+<p><img src="1730335881968.png" alt="1730335881968"></p>
+<blockquote>
+<p>校验安装是否完成</p>
+</blockquote>
+<ul>
+<li><p>打开命令提示符</p>
+</li>
+<li><p>输入命令 node -v</p>
+</li>
+<li><p>输入命令 npm -v</p>
+</li>
+<li><p>出现下图字样，说明安装成功。版本号可不一致</p>
+<p><img src="1730336065920.png" alt="1730336065920"></p>
+</li>
+</ul>
+<h2 id="2、安装wps插件"><a href="#2、安装wps插件" class="headerlink" title="2、安装wps插件"></a>2、安装wps插件</h2><blockquote>
+<p>在命令提示符中输入命令 ： npm install -g wpsjs 下载安装wps插件</p>
+</blockquote>
+<h2 id="3、创建wps加载项项目"><a href="#3、创建wps加载项项目" class="headerlink" title="3、创建wps加载项项目"></a>3、创建wps加载项项目</h2><blockquote>
+<p>执行命令 wpsjs create wpsDemo 创建一个名为wpsDemo的加载项项目</p>
+<p>选择加载项类型</p>
+</blockquote>
+<p><img src="1730336199959.png" alt="1730336199959"></p>
+<blockquote>
+<p>选择项目开发使用的框架</p>
+</blockquote>
+<p><img src="1730336211870.png" alt="1730336211870"></p>
+<blockquote>
+<p>项目创建成功</p>
+</blockquote>
+<p><img src="1730336256480.png" alt="1730336256480"></p>
+<h2 id="4、运行项目DEMO"><a href="#4、运行项目DEMO" class="headerlink" title="4、运行项目DEMO"></a>4、运行项目DEMO</h2><blockquote>
+<p>在命令提示符中执行 cd wpsDemo，进入项目目录</p>
+</blockquote>
+<p><img src="https://file+.vscode-resource.vscode-cdn.net/Users/houyudong/Documents/Typora/blog/source/_posts/wps%E5%8A%A0%E8%BD%BD%E9%A1%B9/wps%E5%8A%A0%E8%BD%BD%E9%A1%B9%E5%BC%80%E5%8F%91/1730336282126.png" alt="1730336282126"></p>
+<blockquote>
+<p>执行 wpsjs debug ，开启项目调试</p>
+</blockquote>
+<p><img src="1730336311480.png" alt="1730336311480"></p>
+<h1 id="项目开发"><a href="#项目开发" class="headerlink" title="项目开发"></a>项目开发</h1><h2 id="开发基础"><a href="#开发基础" class="headerlink" title="开发基础"></a>开发基础</h2><h3 id="自定义功能区"><a href="#自定义功能区" class="headerlink" title="自定义功能区"></a>自定义功能区</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">自定义功能区采用通用的 CustomUI 标准进行配置， 该标准定义了一整套标准的控件，比如按钮、下拉菜单、组合框；能够对控件的标签、图标、点击事件等属性进行配置。</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>示例代码</p>
+</blockquote>
+<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">customUI</span> <span class="attr">xmlns</span>=<span class="string">&quot;http://schemas.microsoft.com/office/2006/01/customui&quot;</span> <span class="attr">onLoad</span>=<span class="string">&quot;OnAddInLoad&quot;</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">ribbon</span> <span class="attr">startFromScratch</span>=<span class="string">&quot;false&quot;</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">tabs</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">tab</span> <span class="attr">id</span>=<span class="string">&quot;WebAddinDemo&quot;</span> <span class="attr">label</span>=<span class="string">&quot;Web 加载项示例&quot;</span>&gt;</span></span><br><span class="line">                <span class="tag">&lt;<span class="name">group</span> <span class="attr">id</span>=<span class="string">&quot;btnGroup&quot;</span> <span class="attr">label</span>=<span class="string">&quot;示例分组&quot;</span>&gt;</span></span><br><span class="line">                    <span class="tag">&lt;<span class="name">button</span> <span class="attr">onAction</span>=<span class="string">&quot;OnClicked&quot;</span> <span class="attr">label</span>=<span class="string">&quot;示例按钮&quot;</span> <span class="attr">getImage</span>=<span class="string">&quot;GetImage&quot;</span>/&gt;</span></span><br><span class="line">                <span class="tag">&lt;/<span class="name">group</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;/<span class="name">tab</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">tabs</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">ribbon</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">customUI</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>标签说明</p>
+</blockquote>
+<ul>
+<li>tabs tab<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">tabs标签可以包含多个 tab，每一个 tab 对应一个自定义功能区。</span><br></pre></td></tr></table></figure></li>
+<li>group<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">group 将多个控件划分成不同的分组，便于将相互关联的功能组织在一起。</span><br></pre></td></tr></table></figure></li>
+<li>button<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">button 是一个按钮。拥有多种属性。</span><br><span class="line"></span><br><span class="line">onAction 在用户点击后触发，OnClicked 是开发者自定义的 JavaScript 函数。</span><br><span class="line">label 是按钮文字标签，</span><br><span class="line">getImage 用来自定义按钮图表 GetImage是开发者自定义的 JavaScript 函数，getImage 首先会在自定义功能区第一次显示的时候执行一次。当开发者调用刷新整个功能区或通过id刷新该控件时再次执行。</span><br></pre></td></tr></table></figure></li>
+</ul>
+<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"></span><br></pre></td></tr></table></figure>
+
+<h1 id="项目发布"><a href="#项目发布" class="headerlink" title="项目发布"></a>项目发布</h1><h2 id="离线发布"><a href="#离线发布" class="headerlink" title="离线发布"></a>离线发布</h2><blockquote>
+<p>打开命令提示符，进入项目目录，输入命令 wpsjs build，在发布类型选择离线插件，回车确认。</p>
+</blockquote>
+<p><img src="1730708649264.png" alt="1730708649264"></p>
+<blockquote>
+<p>编译成功后，提示编译成功。如下图所示：</p>
+</blockquote>
+<p><img src="1730708690871.png" alt="1730708690871"></p>
+<blockquote>
+<p>编译成功后，进行插件发布，在命令行输入：wpsjs publish。输入发布服务器地址。这里随便填写，但是必须以&#x2F;结尾。如下图所示：</p>
+</blockquote>
+<p><img src="1730708884057.png" alt="1730708884057"></p>
+<blockquote>
+<p>发布成功后，在项目根目录下会自动生成下面两个目录：</p>
+<p>wps-addon-build ：存放编译打包的项目</p>
+<p>wps-addon-publish：存放编译后的publish文件，该文件用于管理加载项的安装、卸载、禁用</p>
+</blockquote>
+<p><img src="1730709491847.png" alt="1730709491847"></p>
+<blockquote>
+<p>修改publish文件LoadPublishAddons函数。</p>
+<p>添加代码：var addonPath &#x3D; location.href.match(&#x2F;.+/&#x2F;)[0] + ‘wpsProject.7z’</p>
+<p>将curList中第二个url路径修改为addonPath</p>
+<ul>
+<li>wpsProject.7z 为实际项目名称</li>
+</ul>
+</blockquote>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">LoadPublishAddons</span>(<span class="params"></span>) &#123;</span><br><span class="line">    <span class="keyword">var</span> addonList = <span class="variable language_">document</span>.<span class="title function_">getElementById</span>(<span class="string">&quot;addonList&quot;</span>);</span><br><span class="line"> </span><br><span class="line">      <span class="comment">//publish.html文件的路径位置不同，url也会跟着不同，增加这行代码</span></span><br><span class="line">    <span class="keyword">var</span> addonPath = location.<span class="property">href</span>.<span class="title function_">match</span>(<span class="regexp">/.+\//</span>)[<span class="number">0</span>] + <span class="string">&#x27;wpsProject.7z&#x27;</span></span><br><span class="line">    <span class="keyword">var</span> curList = [&#123; <span class="string">&quot;name&quot;</span>: <span class="string">&quot;test123&quot;</span>, <span class="string">&quot;addonType&quot;</span>: <span class="string">&quot;wps&quot;</span>, <span class="string">&quot;online&quot;</span>: <span class="string">&quot;false&quot;</span>, <span class="string">&quot;multiUser&quot;</span>: <span class="string">&quot;false&quot;</span>, <span class="string">&quot;url&quot;</span>: <span class="string">&quot;http://www.test.a/&quot;</span> &#125;, &#123; <span class="string">&quot;name&quot;</span>: <span class="string">&quot;wpsProject&quot;</span>, <span class="string">&quot;addonType&quot;</span>: <span class="string">&quot;wps&quot;</span>, <span class="string">&quot;online&quot;</span>: <span class="string">&quot;false&quot;</span>, <span class="string">&quot;multiUser&quot;</span>: <span class="string">&quot;false&quot;</span>, <span class="string">&quot;url&quot;</span>: addonPath, <span class="string">&quot;version&quot;</span>: <span class="string">&quot;1.0.0&quot;</span> &#125;];</span><br><span class="line">    curList.<span class="title function_">forEach</span>(<span class="keyword">function</span> (<span class="params">element</span>) &#123;</span><br><span class="line">       <span class="keyword">var</span> param = <span class="title class_">JSON</span>.<span class="title function_">stringify</span>(element).<span class="title function_">replace</span>(<span class="string">&quot;\&quot;&quot;</span>, <span class="string">&quot;\&#x27;&quot;</span>);</span><br><span class="line">       <span class="title class_">UpdateElement</span>(element, <span class="string">&#x27;enable&#x27;</span>)</span><br><span class="line">            &#125;);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>将wpsProject压缩包和publish文件放在同一目录下，新建任意目录皆可</p>
+</blockquote>
+<p><img src="1730777657851.png" alt="1730777657851"></p>
+<blockquote>
+<p>解压wpsProject压缩包,将解压的文件存放到目录C:\Users\**(当前用户)\AppData\Roaming\kingsoft\wps\jsaddons下</p>
+<p>解压的文件夹名称不能随意更换，名称格式必须是加载项名称 + _ + 版本号，例如：wpsProject_1.0.0</p>
+</blockquote>
+<p><img src="1730710353457.png" alt="1730710353457"><img src="https://file+.vscode-resource.vscode-cdn.net/Users/houyudong/Documents/Typora/blog/source/_posts/wps%E5%8A%A0%E8%BD%BD%E9%A1%B9/wps%E5%8A%A0%E8%BD%BD%E9%A1%B9%E5%BC%80%E5%8F%91/1730769441452.png" alt="1730769441452"></p>
+<blockquote>
+<p>双击打开publish文件，安装加载项</p>
+</blockquote>
+<p><img src="1730711337678.png" alt="1730711337678"></p>
+<p><img src="1730711441263.png" alt="1730711441263"></p>
+<blockquote>
+<p>打开wps，即可看到安装的加载项</p>
+</blockquote>
+<h2 id="在线发布"><a href="#在线发布" class="headerlink" title="在线发布"></a>在线发布</h2><h1 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h1><blockquote>
+<p>1、在系统命令行执行wpsjs debug进行调试时，能够正常运行，但是在vscode编译器中执行报错，如下图图1所示，这个错误提示是因为 Windows PowerShell 默认的安全策略禁止运行脚本。要解决这个问题，需要以管理员身份运行 PowerShell，然后执行以下命令：Set-ExecutionPolicy RemoteSigned -Scope LocalMachine，在输入Y，就可正常运行。如下图图二所示。</p>
+<p>如何打开PowerShell：点击开始菜单，在搜索框输入PowerShell，在搜索结果中右键点击 “Windows PowerShell” 或 “PowerShell”，选择以管理员身份运行，在执行相应命令即可。</p>
+</blockquote>
+<p><img src="1730422601585.png" alt="1730422601585"></p>
+<p>图一</p>
+<p><img src="1730422719661.png" alt="1730422719661"></p>
+<p>图二</p>
+<p>11</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://houyudong1989.gitee.io/blog">侯玉东</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://houyudong1989.gitee.io/blog/2024/10/29/wps%E5%8A%A0%E8%BD%BD%E9%A1%B9/wps%E5%8A%A0%E8%BD%BD%E9%A1%B9%E5%BC%80%E5%8F%91/">https://houyudong1989.gitee.io/blog/2024/10/29/wps%E5%8A%A0%E8%BD%BD%E9%A1%B9/wps%E5%8A%A0%E8%BD%BD%E9%A1%B9%E5%BC%80%E5%8F%91/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://houyudong1989.gitee.io/blog" target="_blank">East'blog</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/blog/tags/wps%E5%8A%A0%E8%BD%BD%E9%A1%B9%E5%BC%80%E5%8F%91/">wps加载项开发</a></div><div class="post_share"><div class="social-share" data-image="/blog/img/library1.jpeg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/blog/2024/10/29/%E5%A4%A9%E6%96%87%E8%88%AA%E6%B5%B7/%E7%89%B9%E6%AE%8A%E7%AC%A6%E5%8F%B7%E6%A0%87%E6%B3%A8/" title="特殊符号标注"><img class="cover" src="/blog/img/library1.jpeg" onerror="onerror=null;src='/blog/img/friend_404.gif'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">特殊符号标注</div></div></a></div><div class="next-post pull-right"><a href="/blog/2024/08/02/typescript/2%E3%80%81typescript%E5%9F%BA%E7%A1%80%E4%B9%8B%E7%B1%BB%E5%9E%8B%E5%B7%A5%E5%85%B7/" title="typescript基础之类型工具"><img class="cover" src="/blog/img/library1.jpeg" onerror="onerror=null;src='/blog/img/friend_404.gif'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">typescript基础之类型工具</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/blog/img/head.jpg" onerror="this.onerror=null;this.src='/blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">侯玉东</div><div class="author-info__description">生命不息，奋斗不止</div></div><div class="card-info-data site-data is-center"><a href="/blog/archives/"><div class="headline">文章</div><div class="length-num">81</div></a><a href="/blog/tags/"><div class="headline">标签</div><div class="length-num">32</div></a><a href="/blog/categories/"><div class="headline">分类</div><div class="length-num">24</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://gitee.com/houyudong1989"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://gitee.com/houyudong1989" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:420098321@qq.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来到我的博客！！！</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%8A%A0%E8%BD%BD%E9%A1%B9%E6%A6%82%E8%BF%B0"><span class="toc-number">1.</span> <span class="toc-text">加载项概述</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#wps%E5%8A%A0%E8%BD%BD%E9%A1%B9%E7%89%B9%E7%82%B9"><span class="toc-number">1.1.</span> <span class="toc-text">wps加载项特点</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%8E%AF%E5%A2%83%E5%AE%89%E8%A3%85%E9%83%A8%E7%BD%B2"><span class="toc-number">2.</span> <span class="toc-text">环境安装部署</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1%E3%80%81%E5%AE%89%E8%A3%85nodejs"><span class="toc-number">2.1.</span> <span class="toc-text">1、安装nodejs</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2%E3%80%81%E5%AE%89%E8%A3%85wps%E6%8F%92%E4%BB%B6"><span class="toc-number">2.2.</span> <span class="toc-text">2、安装wps插件</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3%E3%80%81%E5%88%9B%E5%BB%BAwps%E5%8A%A0%E8%BD%BD%E9%A1%B9%E9%A1%B9%E7%9B%AE"><span class="toc-number">2.3.</span> <span class="toc-text">3、创建wps加载项项目</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4%E3%80%81%E8%BF%90%E8%A1%8C%E9%A1%B9%E7%9B%AEDEMO"><span class="toc-number">2.4.</span> <span class="toc-text">4、运行项目DEMO</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%A1%B9%E7%9B%AE%E5%BC%80%E5%8F%91"><span class="toc-number">3.</span> <span class="toc-text">项目开发</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%80%E5%8F%91%E5%9F%BA%E7%A1%80"><span class="toc-number">3.1.</span> <span class="toc-text">开发基础</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%87%AA%E5%AE%9A%E4%B9%89%E5%8A%9F%E8%83%BD%E5%8C%BA"><span class="toc-number">3.1.1.</span> <span class="toc-text">自定义功能区</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%A1%B9%E7%9B%AE%E5%8F%91%E5%B8%83"><span class="toc-number">4.</span> <span class="toc-text">项目发布</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A6%BB%E7%BA%BF%E5%8F%91%E5%B8%83"><span class="toc-number">4.1.</span> <span class="toc-text">离线发布</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9C%A8%E7%BA%BF%E5%8F%91%E5%B8%83"><span class="toc-number">4.2.</span> <span class="toc-text">在线发布</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-number">5.</span> <span class="toc-text">常见问题</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/blog/2024/12/16/%E5%A4%A9%E6%96%87%E8%88%AA%E6%B5%B7/%E6%95%B0%E5%AD%97%E5%87%A0%E4%BD%95%E5%9F%BA%E7%A1%80/" title="数字几何基础"><img src="/blog/img/library1.jpeg" onerror="this.onerror=null;this.src='/blog/img/friend_404.gif'" alt="数字几何基础"/></a><div class="content"><a class="title" href="/blog/2024/12/16/%E5%A4%A9%E6%96%87%E8%88%AA%E6%B5%B7/%E6%95%B0%E5%AD%97%E5%87%A0%E4%BD%95%E5%9F%BA%E7%A1%80/" title="数字几何基础">数字几何基础</a><time datetime="2024-12-16T01:37:04.334Z" title="发表于 2024-12-16 09:37:04">2024-12-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2024/11/22/%E5%A4%A9%E6%96%87%E8%88%AA%E6%B5%B7/%E5%A4%A9%E6%96%87%E8%88%AA%E6%B5%B7%E5%9F%BA%E7%A1%80/" title="天文航海基础"><img src="/blog/img/library1.jpeg" onerror="this.onerror=null;this.src='/blog/img/friend_404.gif'" alt="天文航海基础"/></a><div class="content"><a class="title" href="/blog/2024/11/22/%E5%A4%A9%E6%96%87%E8%88%AA%E6%B5%B7/%E5%A4%A9%E6%96%87%E8%88%AA%E6%B5%B7%E5%9F%BA%E7%A1%80/" title="天文航海基础">天文航海基础</a><time datetime="2024-11-22T02:21:22.489Z" title="发表于 2024-11-22 10:21:22">2024-11-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2024/10/29/%E5%A4%A9%E6%96%87%E8%88%AA%E6%B5%B7/%E7%89%B9%E6%AE%8A%E7%AC%A6%E5%8F%B7%E6%A0%87%E6%B3%A8/" title="特殊符号标注"><img src="/blog/img/library1.jpeg" onerror="this.onerror=null;this.src='/blog/img/friend_404.gif'" alt="特殊符号标注"/></a><div class="content"><a class="title" href="/blog/2024/10/29/%E5%A4%A9%E6%96%87%E8%88%AA%E6%B5%B7/%E7%89%B9%E6%AE%8A%E7%AC%A6%E5%8F%B7%E6%A0%87%E6%B3%A8/" title="特殊符号标注">特殊符号标注</a><time datetime="2024-10-29T07:45:41.923Z" title="发表于 2024-10-29 15:45:41">2024-10-29</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2024/10/29/wps%E5%8A%A0%E8%BD%BD%E9%A1%B9/wps%E5%8A%A0%E8%BD%BD%E9%A1%B9%E5%BC%80%E5%8F%91/" title="wps加载项开发"><img src="/blog/img/library1.jpeg" onerror="this.onerror=null;this.src='/blog/img/friend_404.gif'" alt="wps加载项开发"/></a><div class="content"><a class="title" href="/blog/2024/10/29/wps%E5%8A%A0%E8%BD%BD%E9%A1%B9/wps%E5%8A%A0%E8%BD%BD%E9%A1%B9%E5%BC%80%E5%8F%91/" title="wps加载项开发">wps加载项开发</a><time datetime="2024-10-29T00:30:41.520Z" title="发表于 2024-10-29 08:30:41">2024-10-29</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/blog/2024/08/02/typescript/2%E3%80%81typescript%E5%9F%BA%E7%A1%80%E4%B9%8B%E7%B1%BB%E5%9E%8B%E5%B7%A5%E5%85%B7/" title="typescript基础之类型工具"><img src="/blog/img/library1.jpeg" onerror="this.onerror=null;this.src='/blog/img/friend_404.gif'" alt="typescript基础之类型工具"/></a><div class="content"><a class="title" href="/blog/2024/08/02/typescript/2%E3%80%81typescript%E5%9F%BA%E7%A1%80%E4%B9%8B%E7%B1%BB%E5%9E%8B%E5%B7%A5%E5%85%B7/" title="typescript基础之类型工具">typescript基础之类型工具</a><time datetime="2024-08-02T08:16:43.645Z" title="发表于 2024-08-02 16:16:43">2024-08-02</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By 侯玉东</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/blog/js/utils.js"></script><script src="/blog/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><div class="aplayer no-destroy" data-id="8873950678" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="true"> </div><script defer="defer" id="ribbon" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-ribbon.min.js" size="150" alpha="0.6" zIndex="-1" mobile="false" data-click="false"></script><script defer="defer" id="fluttering_ribbon" mobile="false" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script id="click-heart" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/click-heart.min.js" async="async" mobile="false"></script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/aplayer/dist/APlayer.min.js"></script><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/metingjs/dist/Meting.min.js"></script><script src="https://cdn.jsdelivr.net/npm/pjax/pjax.min.js"></script><script>let pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+var pjax = new Pjax({
+  elements: 'a:not([target="_blank"])',
+  selectors: pjaxSelectors,
+  cacheBust: false,
+  analytics: false,
+  scrollRestoration: false
+})
+
+document.addEventListener('pjax:send', function () {
+
+  // removeEventListener
+  btf.removeGlobalFnEvent('pjax')
+  btf.removeGlobalFnEvent('themeChange')
+
+  document.getElementById('rightside').classList.remove('rightside-show')
+  
+  if (window.aplayers) {
+    for (let i = 0; i < window.aplayers.length; i++) {
+      if (!window.aplayers[i].options.fixed) {
+        window.aplayers[i].destroy()
+      }
+    }
+  }
+
+  typeof typed === 'object' && typed.destroy()
+
+  //reset readmode
+  const $bodyClassList = document.body.classList
+  $bodyClassList.contains('read-mode') && $bodyClassList.remove('read-mode')
+
+  typeof disqusjs === 'object' && disqusjs.destroy()
+})
+
+document.addEventListener('pjax:complete', function () {
+  window.refreshFn()
+
+  document.querySelectorAll('script[data-pjax]').forEach(item => {
+    const newScript = document.createElement('script')
+    const content = item.text || item.textContent || item.innerHTML || ""
+    Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+    newScript.appendChild(document.createTextNode(content))
+    item.parentNode.replaceChild(newScript, item)
+  })
+
+  GLOBAL_CONFIG.islazyload && window.lazyLoadInstance.update()
+
+  typeof panguInit === 'function' && panguInit()
+
+  // google analytics
+  typeof gtag === 'function' && gtag('config', '', {'page_path': window.location.pathname});
+
+  // baidu analytics
+  typeof _hmt === 'object' && _hmt.push(['_trackPageview',window.location.pathname]);
+
+  typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+
+  // prismjs
+  typeof Prism === 'object' && Prism.highlightAll()
+})
+
+document.addEventListener('pjax:error', e => {
+  if (e.request.status === 404) {
+    pjax.loadUrl('/blog/404.html')
+  }
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
